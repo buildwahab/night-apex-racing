@@ -1,0 +1,21 @@
+<svg viewBox="0 0 500 184" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Night Apex">
+<defs>
+ <linearGradient id="ivory" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#fff"/><stop offset="1" stop-color="#e1e9ec"/></linearGradient>
+ <linearGradient id="ember" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#ff8a41"/><stop offset="1" stop-color="#ff4424"/></linearGradient>
+</defs>
+<g transform="translate(55 3) skewX(-17)">
+<g fill="url(#ivory)">
+ <path d="M0 82V0H30L68 45V0H96V82H66L28 38V82Z"/>
+ <path d="M104 82V0H133V82Z"/>
+ <path d="M155 0H239L239 22H174L170 26V56L174 60H212V50H190V33H240V82H155L141 68V14Z"/>
+ <path d="M248 82V0H277V29H316V0H345V82H316V52H277V82Z"/>
+ <path d="M352 0H443V23H412V82H383V23H352Z"/>
+</g>
+<g fill="url(#ember)" transform="translate(0 90)">
+ <path fill-rule="evenodd" d="M0 88L41 0H82L118 88H85L79 72H40L33 88ZM49 51H72L62 22Z"/>
+ <path fill-rule="evenodd" d="M124 88V0H210L225 15V48L210 64H155V88ZM155 22V42H191L195 38V26L191 22Z"/>
+ <path d="M232 88V0H326V22H262V33H319V54H262V66H327V88Z"/>
+ <path d="M329 88L369 43 333 0H370L389 24 409 0H445L407 43 446 88H408L388 63 366 88Z"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,height=device-height,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#080e17">
+<meta name="description" content="A rain-soaked mountain time trial. Chase your best run through the sixteen bends of Kurose Pass.">
+<link rel="icon" type="image/svg+xml" href="__ICON__">
+<title>NIGHT APEX · Kurose Pass</title>
+<style>/* STYLE */</style>
+</head>
+<body data-mode="load">
+<canvas id="view" aria-label="Night Apex driving game"></canvas>
+<div id="wash"></div>
+<svg style="display:none" aria-hidden="true">
+ <symbol id="play" viewBox="0 0 24 24"><path d="M5 3L17 12 5 21M13 3L25 12 13 21"/></symbol>
+ <symbol id="resumeIcon" viewBox="0 0 24 24"><path d="M6 3L21 12 6 21Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="camera" viewBox="0 0 24 24"><path d="M2 7H7L9 4H15L17 7H22V20H2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M7.5 4V20M16.5 4V20" stroke-width="4"/></symbol>
+ <symbol id="sound" viewBox="0 0 24 24"><path d="M2 9H6L12 4V20L6 15H2V9ZM15 8Q20 12 15 16M18 5Q26 12 18 19"/></symbol>
+ <symbol id="mute" viewBox="0 0 24 24"><path d="M2 9H6L12 4V20L6 15H2V9ZM16 9L22 15M22 9L16 15"/></symbol>
+ <symbol id="tuning" viewBox="0 0 24 24"><path d="M2 6H6M11 6H22M2 12H13M18 12H22M2 18H6M11 18H22"/><circle cx="8.5" cy="6" r="2.3"/><circle cx="15.5" cy="12" r="2.3"/><circle cx="8.5" cy="18" r="2.3"/></symbol>
+ <symbol id="road" viewBox="0 0 30 24"><path d="M1 20L11 4 15.5 11 20 5 29 20H1ZM10 20L16 11"/></symbol>
+ <symbol id="rain" viewBox="0 0 24 24"><path d="M5 14A4.2 4.2 0 0 1 6 6A6 6 0 0 1 17 7A4 4 0 0 1 19 15M9 13L6 19M14 13L10 21M17 16L15 20"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="M4 22V3H21V15H4"/><path stroke="none" fill="currentColor" d="M4 3H9V7H4ZM14 3H20V7H14ZM9 7H14V11H9ZM4 11H9V15H4ZM14 11H20V15H14Z"/></symbol>
+ <symbol id="return" viewBox="0 0 24 24"><path d="M21 5V15H4M10 9L4 15 10 21"/></symbol>
+ <symbol id="chevron" viewBox="0 0 24 24"><path d="M8 4L16 12 8 20" stroke-width="3"/></symbol>
+</svg>
+<div id="load" role="status"><div class="logo"></div><p id="loadText">Preparing Kurose Pass</p><div id="loadingLine"></div></div>
+<div id="interruption" role="alert" hidden>
+  <div class="logo"></div>
+  <p>Graphics interrupted</p>
+  <span>Your run is on hold while the browser reconnects.</span>
+  <button id="reconnect" hidden>Reload the game</button>
+</div>
+<main id="home" class="screen">
+ <div class="identity"><h1 class="logo">Night Apex</h1><div class="kicker"><i></i>Mountain time trial</div></div>
+ <div class="topRight">
+  <button class="iconButton" id="soundBtn" aria-label="Toggle sound" title="Sound · M"><svg><use href="#sound"/></svg></button>
+  <button class="iconButton" id="setup" aria-label="Settings and controls" title="Settings and controls"><svg><use href="#tuning"/></svg></button>
+ </div>
+ <div class="homeKeys keyboardHints">
+  <span><kbd>W A S D</kbd> Drive</span>
+  <span><kbd>Space</kbd> Handbrake</span>
+  <span><kbd>C</kbd> Camera</span>
+ </div>
+ <div class="homeKeys padHints">
+  <span><kbd>RT</kbd> Gas</span>
+  <span><kbd>LT</kbd> Brake</span>
+  <span><kbd>X</kbd> Handbrake</span>
+  <span><kbd>Y</kbd> Camera</span>
+ </div>
+ <div class="startBlock">
+   <div id="pb" hidden></div>
+   <div class="location"><svg><use href="#road"/></svg><strong>Kurose Pass</strong><span>2.52 km</span></div>
+   <button class="action" id="start">Start trial <svg><use href="#play"/></svg></button>
+ </div>
+</main>
+<section id="hud" class="screen" aria-label="Race instruments">
+ <div class="timing">
+   <div class="label"><i></i>Sector <b id="sector">01 / 03</b></div>
+   <div id="clock">00:00<small>.000</small></div>
+   <div id="bestTime"></div>
+   <span id="delta" hidden></span>
+ </div>
+ <div id="pace">
+  <div id="corner"><svg viewBox="-4 -4 54 55"><path id="arrow" d=""/></svg></div>
+  <div id="note"><strong></strong><span></span></div>
+ </div>
+ <div class="topRight">
+  <button id="cameraBtn" class="iconButton" aria-label="Change camera" title="Camera · C"><svg><use href="#camera"/></svg></button>
+  <button id="pauseBtn" class="iconButton" aria-label="Pause" title="Pause · Esc"><svg><use href="#pause"/></svg></button>
+ </div>
+ <div id="map">
+   <svg viewBox="0 0 190 165">
+    <defs><linearGradient id="falloff" x1="0" y1="0" x2="0" y2="1"><stop stop-color="white" stop-opacity="0"/><stop offset="28%" stop-color="white" stop-opacity="1"/><stop offset="100%" stop-color="white" stop-opacity=".8"/></linearGradient></defs>
+    <path id="mapLine" stroke="url(#falloff)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="mapPast" stroke="rgba(255,255,255,.35)" stroke-width="5" stroke-linecap="round"/>
+    <path id="mapRival" visibility="hidden" d="M0 -7L-6 6 0 3 6 6Z" fill="#6ff5ff" stroke="#0b4251" stroke-width="1.5"/>
+    <path id="mapCar" d="M95 119L86 139L95 135L104 139Z" fill="#ff552b" stroke="white" stroke-width="1.5"/>
+   </svg>
+   <div class="progress"><b id="fraction">0%</b><span><i id="progressFill"></i></span><strong id="remaining">2.52 km</strong></div>
+ </div>
+ <div id="meter">
+    <div id="dial"><span id="speed">0</span><div><b id="gear">1</b><label>KM/H</label></div></div>
+    <div id="rpm"><i></i></div>
+ </div>
+ <div id="flash" hidden></div>
+ <div id="message" role="status" hidden></div>
+ <div id="touch">
+  <div><button data-input="left" aria-label="Steer left"><svg style="transform:rotate(180deg)"><use href="#chevron"/></svg></button>
+  <button data-input="right" aria-label="Steer right"><svg><use href="#chevron"/></svg></button></div>
+  <div><button data-input="slide" aria-label="Handbrake">Slide</button><button data-input="brake">Brake</button><button data-input="gas">Gas</button></div>
+ </div>
+</section>
+<section id="reviewHUD" class="screen" aria-label="Recorded run">
+  <div class="reviewTitle"><i></i><span id="replayType">Run replay</span></div>
+  <div class="topRight">
+    <button id="reviewCamera" class="iconButton" aria-label="Switch replay camera" title="Chase, cockpit or director · C"><svg><use href="#camera"/></svg><span id="shotName">Chase</span></button>
+    <button id="reviewClean" class="iconButton" aria-label="Hide controls. Tap the screen to restore." title="Hide controls · H · Tap to restore"><svg viewBox="0 0 24 24"><path d="M8 3H3V8M16 3H21V8M8 21H3V16M16 21H21V16"/></svg></button>
+    <button id="reviewExit" class="iconButton" aria-label="Exit replay" title="Back · Esc"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></svg></button>
+  </div>
+  <div id="transport">
+    <button id="playback" class="iconButton" aria-label="Pause replay" title="Play or pause · Space"><svg><use href="#pause"/></svg></button>
+    <span id="reviewTime">00:00.000</span>
+    <input id="scrub" aria-label="Seek through replay" type="range" min="0" max="1" step=".001" value="0">
+    <span id="reviewDuration"></span>
+    <div class="reviewSpeed"><em id="reviewSpeed">0</em> KM/H</div>
+  </div>
+</section>
+<section id="overlay" class="screen">
+ <div class="panel">
+  <div class="kicker"><i></i><span id="subTitle">Kurose Pass</span></div>
+  <h2 id="panelTitle">Paused</h2>
+  <div id="results" hidden></div>
+  <div id="settings">
+   <div class="options">
+    <button id="graphics">Graphics <strong>Auto</strong></button>
+    <button id="ghost">Best ghost <strong>On</strong></button>
+    <button id="cameraOption">Camera <strong>Chase</strong></button>
+    <button id="audioOption">Engine &amp; rain <strong>On</strong></button>
+    <button id="motion">Motion <strong>Full</strong></button>
+    <button id="assist">Steer assist <strong>On</strong></button>
+   </div>
+   <div id="help">
+     <p>Use <b>WASD</b> or the <b>arrow keys</b> to drive. Brake before a bend. The number beside the arrow is your suggested corner speed.</p>
+     <p><b>Space</b> Handbrake &nbsp; <b>C</b> Camera &nbsp; <b>R</b> Restart &nbsp; <b>Esc</b> Pause</p>
+   </div>
+   <div id="padHelp">
+     <p>Steer with the left stick. Use <b>RT</b> for gas and <b>LT</b> for brakes. Press <b>X</b> for the handbrake and <b>Y</b> for the camera.</p>
+     <p><b>Menu</b> Pause &nbsp; <b>View</b> Restart &nbsp; <b>A</b> Select &nbsp; <b>B</b> Back</p>
+   </div>
+   <div id="touchHelp">Hold Gas and steer with the left arrows. Slide a thumb between buttons to change direction or brake. The Slide button pulls the handbrake.</div>
+  </div>
+  <button class="action" id="primary">Resume</button>
+  <div class="minor">
+   <button id="again">Restart</button><button id="review">Watch replay</button><button id="menu">Main menu</button>
+  </div>
+ </div>
+</section>
+<noscript>Enable JavaScript to drive Kurose Pass.</noscript>
+<template id="licenses"><pre>__NOTICES__</pre></template>
+<script>/* CODE */</script>
+</body>
+</html>

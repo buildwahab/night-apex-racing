@@ -1,0 +1,15 @@
+node_modules/
+dist/
+capture/
+review/
+verification/
+release/
+*.mp4
+*.pending
+*.log
+.venv/
+__pycache__/
+.DS_Store
+.env
+.env.*
+.vercel/

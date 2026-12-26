@@ -1,0 +1,4 @@
+# Optional map generation only. Gameplay and npm run build use the included maps.
+numpy==2.3.5
+scipy==1.17.0
+Pillow==13.0.0
